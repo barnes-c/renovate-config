@@ -3,7 +3,8 @@
     "description": "Shared Renovate preset for my repositories.",
     "extends": [
         "config:best-practices",
-        ":semanticCommits"
+        ":semanticCommits",
+        ":disableRateLimiting"
     ],
     "labels": [
         "dependencies"
