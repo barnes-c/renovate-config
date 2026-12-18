@@ -38,6 +38,13 @@
             "automerge": true
         },
         {
+            "description": "The Renovate image only runs renovate-config-validator in CI, so a bad release fails that check instead of breaking anything.",
+            "matchPackageNames": [
+                "ghcr.io/renovatebot/renovate"
+            ],
+            "automerge": true
+        },
+        {
             "description": "Workflow input fields (e.g. golangci-lint-action `version:`, setup-go `go-version:`) cannot carry a digest comment, so pinDigests fails the branch.",
             "matchDepTypes": [
                 "uses-with"
