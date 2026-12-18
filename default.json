@@ -13,7 +13,7 @@
     "platformAutomerge": true,
     "osvVulnerabilityAlerts": true,
     "minimumReleaseAge": "1 day",
-    "internalChecksFilter": "none",
+    "internalChecksFilter": "flexible",
     "customManagers": [
         {
             "description": "Container images run via `docker run` in workflow scripts, which the github-actions manager does not parse.",
@@ -38,11 +38,12 @@
             "automerge": true
         },
         {
-            "description": "The Renovate image only runs renovate-config-validator in CI, so a bad release fails that check instead of breaking anything.",
+            "description": "The Renovate image only runs renovate-config-validator in CI, so a bad release fails that check instead of breaking anything. It releases several times a day, so a minimumReleaseAge would never pass.",
             "matchPackageNames": [
                 "ghcr.io/renovatebot/renovate"
             ],
-            "automerge": true
+            "automerge": true,
+            "minimumReleaseAge": "0 days"
         },
         {
             "description": "Workflow input fields (e.g. golangci-lint-action `version:`, setup-go `go-version:`) cannot carry a digest comment, so pinDigests fails the branch.",
