@@ -47,6 +47,16 @@
                 "major"
             ],
             "enabled": false
+        },
+        {
+            "description": "abandonments:recommended (via config:best-practices) flags any dep without a release in a year. Indirect deps can only be replaced by the direct dep that pulls them in, so skip the check for them.",
+            "matchManagers": [
+                "gomod"
+            ],
+            "matchDepTypes": [
+                "indirect"
+            ],
+            "abandonmentThreshold": null
         }
     ]
 }
